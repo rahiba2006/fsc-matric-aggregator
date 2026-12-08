@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EduCalc Pakistan – Academic Calculators for Students</title>
+<meta name="claude:search" content="EduCalc Pakistan is a set of free academic calculators for students: Matric and FSc percentage, GPA, CGPA, admission aggregate, entry test score, target marks and improvement. Works in English and Urdu with dark mode. Similar to a percentage or GPA calculator site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173B67;--blue:#2563EB;--teal:#14B8A6;--bg:#F4F7FB;--card:#fff;--tx:#172B4D;--tx2:#64748B;--bd:#E2E8F0;--inp:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1B2E;--card:#14263E;--tx:#E6EDF7;--tx2:#9AAEC7;--bd:#25405F;--inp:#0F2038;--blue:#5B8DF5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1B2E;--card:#14263E;--tx:#E6EDF7;--tx2:#9AAEC7;--bd:#25405F;--inp:#0F2038;--blue:#5B8DF5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
+[dir=rtl] body{font-family:'Noto Naskh Arabic',Inter,serif;line-height:1.8}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;color:var(--navy);text-decoration:none;margin-inline-end:auto}
+:root[data-theme=dark] .logo,:root:not([data-theme=light]) .logo{color:var(--tx)}
+.logo b{color:var(--teal)}
+nav a,.btn{font:inherit;font-weight:600;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid transparent;background:none;color:var(--tx);cursor:pointer}
+nav a:hover{background:var(--bg)}
+.btn{background:var(--blue);color:#fff}.btn.ghost{background:none;color:var(--tx);border-color:var(--bd)}.btn.sm{padding:5px 10px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{max-width:1080px;margin:auto;padding:24px 16px 56px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 12px;color:var(--navy);letter-spacing:-.02em}
+:root[data-theme=dark] h1{color:var(--tx)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1{color:var(--tx)}}
+h2{font-size:22px;margin:32px 0 12px}
+.hero{padding:28px 0 8px;max-width:680px}.hero p{color:var(--tx2);font-size:18px}
+input,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx)}
+.search{display:flex;gap:8px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;text-decoration:none;display:block}
+a.card:hover{border-color:var(--blue)}
+.card h3{margin:8px 0 4px;font-size:17px}.card p{margin:0;color:var(--tx2);font-size:14px}
+.glyph{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.layout{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:860px){.layout{grid-template-columns:1.2fr 1fr}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
+label{display:block;font-size:13px;font-weight:600;color:var(--tx2);margin:0 0 4px}
+.fld{margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;gap:6px;align-items:end;margin-bottom:8px}.row>div{flex:1;min-width:0}
+.hint{color:var(--tx2);font-size:13px}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:20px}
+.res .big{font-size:42px;font-weight:800;letter-spacing:-.02em}
+.res dl{margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:14px}.res dt{opacity:.8}.res dd{margin:0;font-weight:600;text-align:end}
+.prog{height:8px;border-radius:4px;background:rgba(255,255,255,.2);margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--teal)}
+.err{border-inline-start:4px solid #DC2626;background:var(--card);padding:12px 14px;border-radius:8px;color:var(--tx)}
+.empty{border:1px dashed var(--bd);border-radius:12px;padding:20px;color:var(--tx2)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--tx2);margin-top:14px}
+.crumb{font-size:14px;color:var(--tx2);text-decoration:none}
+footer{border-top:1px solid var(--bd);padding:20px 16px;text-align:center;color:var(--tx2);font-size:13px}
+footer p{max-width:760px;margin:6px auto}
+textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);resize:vertical}
+.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:12px}.fnav a{text-decoration:none;padding:4px 0}.fnav a:hover{text-decoration:underline}
+.prose p,.prose li{max-width:70ch}.prose h2{font-size:18px;margin:20px 0 6px}.prose h2:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;padding:8px;border-bottom:1px solid var(--bd)}
+.wrap{overflow-x:auto}.tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--tx2);white-space:nowrap}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chips .btn.on{background:var(--blue);color:#fff}
+@media print{header,footer,.acts,.search,.crumb{display:none}}
+@media(prefers-reduced-motion:no-preference){a.card{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">Edu<b>Calc</b> Pakistan</a>
+<nav aria-label="Main"><a href="#home" data-t="home">Home</a><a href="#all" data-t="calcs">Calculators</a><a href="#universities">Universities</a><a href="#boards">Boards</a><a href="#about" data-t="about">About</a><a href="#contact">Contact</a></nav>
+<button class="btn ghost sm" id="lang" aria-label="Language">اردو</button>
+<button class="btn ghost sm" id="theme" aria-label="Toggle dark mode">☾</button>
+</div></header>
+<main id="app"></main>
+<footer><nav class="fnav" aria-label="Footer"><a href="#home">Home</a><a href="#all">All Calculators</a><a href="#universities">Universities</a><a href="#boards">Boards</a><a href="#verification">Formula Verification</a><a href="#admission">Admission Calculator</a><a href="#about">About EduCalc</a><a href="#founder">About the Founder</a><a href="#contact">Contact</a><a href="#feedback">Feedback</a><a href="#blog">Blog</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#disclaimer">Disclaimer</a><a href="#sources">Sources and References</a></nav><p id="disc"></p><p>Created with a vision to make education tools accessible to everyone.</p><p>© 2026 EduCalc Pakistan</p></footer>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement;
+const T={en:{home:'Home',calcs:'Calculators',about:'About',h:'Your Academic Journey, Calculated.',sub:'Calculate your Matric, FSc, GPA and university admission aggregate with smart, reliable academic tools.',ph:'Search calculators…',calc:'Calculate',reset:'Reset',copy:'Copy result',add:'Add row',none:'No calculator matches that search. Try “GPA”, “percentage” or “aggregate”.',empty:'Enter your numbers and select Calculate to see your result here.',all:'All calculators',disc:'EduCalc Pakistan is an independent educational calculation platform. Calculated results are estimates for informational purposes and are not official examination results or university admission decisions. Students should verify grading policies, examination structures and admission criteria with their respective boards and universities.'},
+ur:{home:'ہوم',calcs:'کیلکولیٹرز',about:'ہمارے بارے میں',h:'آپ کا تعلیمی سفر، حساب کے ساتھ۔',sub:'میٹرک، ایف ایس سی، جی پی اے اور یونیورسٹی داخلہ ایگریگیٹ کا حساب لگائیں۔',ph:'کیلکولیٹر تلاش کریں…',calc:'حساب لگائیں',reset:'ری سیٹ',copy:'نتیجہ کاپی کریں',add:'قطار شامل کریں',none:'کوئی کیلکولیٹر نہیں ملا۔',empty:'اپنے نمبر درج کریں اور حساب لگائیں دبائیں۔',all:'تمام کیلکولیٹرز',disc:'ایجوکیلک پاکستان ایک آزاد تعلیمی پلیٹ فارم ہے۔ نتائج صرف تخمینے ہیں، سرکاری نتائج یا داخلے کے فیصلے نہیں۔ اپنے بورڈ اور یونیورسٹی سے تصدیق کریں۔'}};
+let lang='en';try{lang=localStorage.getItem('ec-lang')||'en'}catch(e){}
+const t=k=>T[lang][k]||T.en[k];
+const num=v=>(v===''||v==null)?NaN:Number(v);
+const f2=n=>(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
+// ---- calculation logic (independent of UI) ----
+const pairErr=(o,tt,n)=>isNaN(o)||isNaN(tt)?`Enter both obtained and total marks for ${n}.`:tt<=0?`Total marks for ${n} must be greater than zero.`:o<0?`Obtained marks for ${n} cannot be negative.`:o>tt?`Obtained marks for ${n} cannot exceed total marks.`:null;
+const pct=(o,tt)=>o/tt*100;
+const wsum=r=>r.reduce((a,[c,p])=>a+c*p,0);
+const BOARDS=['BISE Karachi','BISE Hyderabad','BISE Mirpurkhas','BISE Sukkur','BISE Larkana','BISE Shaheed Benazirabad','BISE Lahore','BISE Multan','BISE Rawalpindi','BISE Faisalabad','BISE Gujranwala','BISE Sargodha','BISE Bahawalpur','BISE DG Khan','BISE Sahiwal','FBISE','BISE Peshawar','BISE Abbottabad','BISE Swat','BISE Kohat','BISE Bannu','BISE Mardan','BISE Malakand','BISE Quetta','AJK BISE','Other'];
+const board={k:'b',l:'Board',type:'select',opts:BOARDS};
+const twoPart=(a,b)=>v=>{let e=pairErr(v.o1,v.t1,a)||pairErr(v.o2,v.t2,b);if(e)return{err:e};
+ const p1=pct(v.o1,v.t1),p2=pct(v.o2,v.t2),O=v.o1+v.o2,Tt=v.t1+v.t2,P=pct(O,Tt);
+ return{head:f2(P)+'%',sub:'Combined percentage',bar:P,rows:[[a+' percentage',f2(p1)+'%'],[b+' percentage',f2(p2)+'%'],['Combined marks',`${O} / ${Tt}`],['Board',v.b],['Grade / division','Awaiting verification for '+v.b]],f:`(${a} + ${b} obtained) ÷ (${a} + ${b} total) × 100`,
+ txt:`${v.b}: ${O}/${Tt} = ${f2(P)}%`}};
+const parts=(a,b)=>[board,{k:'o1',l:a+' obtained marks',type:'number'},{k:'t1',l:a+' total marks',type:'number'},{k:'o2',l:b+' obtained marks',type:'number'},{k:'t2',l:b+' total marks',type:'number'}];
+const C=[
+{id:'matric',g:'M',t:'Matric Calculator',d:'Class 9 and 10 percentage and combined result.',f:parts('Class 9','Class 10'),run:twoPart('Class 9','Class 10')},
+{id:'fsc',g:'F',t:'FSc / Intermediate Calculator',d:'Part 1 and Part 2 for FSc, ICS, FA and ICom.',f:[{k:'grp',l:'Group',type:'select',opts:['FSc Pre-Medical','FSc Pre-Engineering','ICS','FA','ICom','Other']},...parts('Part 1','Part 2')],run:twoPart('Part 1','Part 2')},
+{id:'percentage',g:'%',t:'Percentage Calculator',d:'Percentage from obtained and total marks.',f:[{k:'o',l:'Obtained marks',type:'number'},{k:'t',l:'Total marks',type:'number'}],
+ run:v=>{let e=pairErr(v.o,v.t,'this exam');if(e)return{err:e};const P=pct(v.o,v.t);return{head:f2(P)+'%',sub:'Percentage',bar:P,rows:[['Obtained',v.o],['Total',v.t]],f:'Obtained ÷ Total × 100',txt:`${v.o}/${v.t} = ${f2(P)}%`}}},
+{id:'gpa',g:'G',t:'GPA Calculator',d:'Credit-hour weighted GPA with your own grade points.',f:[{k:'max',l:'Grading scale maximum',type:'select',opts:['4.0','5.0','Custom (10)']}],
+ rows:{cols:[['Subject','text'],['Credit hours','number'],['Grade points','number']],init:[['','',''],['','',''],['','','']]},
+ run:(v,r)=>{const m=v.max.startsWith('4')?4:v.max.startsWith('5')?5:10;const rs=r.filter(x=>x[0]||x[1]!==''||x[2]!=='');
+  if(!rs.length)return{err:'Add at least one subject.'};
+  for(const [n,c,g] of rs){if(isNaN(c)||c<=0)return{err:`Credit hours for “${n||'a subject'}” must be greater than zero.`};if(isNaN(g)||g<0||g>m)return{err:`Grade points for “${n||'a subject'}” must be between 0 and ${m}.`}}
+  const cr=rs.reduce((a,x)=>a+x[1],0),q=wsum(rs.map(x=>[x[1],x[2]]));return{head:f2(q/cr),sub:`GPA on a ${m}.0 scale`,bar:q/cr/m*100,rows:[['Total credit hours',cr],['Quality points',f2(q)],['Subjects',rs.length]],f:'Σ(Credit hours × Grade points) ÷ Σ Credit hours',txt:`GPA ${f2(q/cr)} / ${m}`}}},
+{id:'cgpa',g:'C',t:'CGPA Calculator',d:'Cumulative GPA across multiple semesters.',f:[],
+ rows:{cols:[['Semester','text'],['Semester GPA','number'],['Credit hours','number']],init:[['Semester 1','',''],['Semester 2','','']]},
+ run:(v,r)=>{const rs=r.filter(x=>x[1]!==''||x[2]!=='');if(!rs.length)return{err:'Enter GPA and credit hours for at least one semester.'};
+  for(const [n,g,c] of rs){if(isNaN(g)||g<0)return{err:`GPA for “${n}” is missing or negative.`};if(isNaN(c)||c<=0)return{err:`Credit hours for “${n}” must be greater than zero.`}}
+  const cr=rs.reduce((a,x)=>a+x[2],0),q=wsum(rs.map(x=>[x[1],x[2]]));return{head:f2(q/cr),sub:'CGPA',rows:[['Total credit hours',cr],...rs.map(x=>[x[0]||'Semester',f2(x[1])])],f:'Σ(Semester GPA × Credit hours) ÷ Σ Credit hours',txt:`CGPA ${f2(q/cr)}`}}},
+{id:'aggregate',g:'A',t:'Aggregate Calculator',d:'Weighted admission aggregate with your own weightages.',f:[],
+ rows:{cols:[['Component','text'],['Score %','number'],['Weight %','number']],init:[['Matric','80','10'],['Intermediate','75','40'],['Entry test','85','50']]},
+ note:'Illustrative formula only. Each university sets its own weightages; check the official prospectus.',
+ run:(v,r)=>{const rs=r.filter(x=>x[0]||x[1]!==''||x[2]!=='');if(!rs.length)return{err:'Add at least one component.'};
+  for(const [n,s,w] of rs){if(isNaN(s)||s<0||s>100)return{err:`Score for “${n}” must be between 0 and 100.`};if(isNaN(w)||w<0)return{err:`Weight for “${n}” is missing or negative.`}}
+  const W=rs.reduce((a,x)=>a+x[2],0);if(Math.abs(W-100)>1e-9)return{err:`Weightages total ${f2(W)}%. They must total exactly 100%.`};
+  const A=wsum(rs.map(x=>[x[1],x[2]/100]));return{head:f2(A),sub:'Aggregate',bar:A,rows:rs.map(x=>[`${x[0]||'Component'} (${x[1]}% × ${x[2]}%)`,f2(x[1]*x[2]/100)+' pts']),f:'Σ(Score × Weight ÷ 100)',txt:`Aggregate ${f2(A)}`}}},
+{id:'entry-test',g:'E',t:'Entry Test Calculator',d:'Score with your test’s own marking scheme.',
+ f:[{k:'c',l:'Correct answers'},{k:'w',l:'Incorrect answers'},{k:'u',l:'Unattempted'},{k:'q',l:'Total questions'},{k:'m',l:'Marks per question'},{k:'n',l:'Negative marks per wrong answer (0 if none)'}].map(x=>({...x,type:'number'})),
+ run:v=>{if([v.c,v.w,v.u,v.q,v.m,v.n].some(isNaN))return{err:'Fill in every field. Enter 0 for negative marking if the test has none.'};
+  if([v.c,v.w,v.u,v.n].some(x=>x<0)||v.q<=0||v.m<=0)return{err:'Counts and marks cannot be negative, and questions and marks per question must be above zero.'};
+  if(v.c+v.w+v.u!==v.q)return{err:`Correct + incorrect + unattempted is ${v.c+v.w+v.u}, but total questions is ${v.q}.`};
+  const mx=v.q*v.m,s=Math.max(0,v.c*v.m-v.w*v.n),P=pct(s,mx),att=v.c+v.w;return{head:f2(s),sub:`out of ${mx}`,bar:P,rows:[['Percentage',f2(P)+'%'],['Correct-answer percentage',f2(pct(v.c,v.q))+'%'],['Accuracy (of attempted)',att?f2(pct(v.c,att))+'%':'n/a']],f:'Correct × Marks − Incorrect × Penalty',txt:`Entry test ${f2(s)}/${mx} (${f2(P)}%)`}}},
+{id:'target',g:'T',t:'Target Marks Calculator',d:'Marks needed in your remaining exam.',
+ f:[{k:'co',l:'Current obtained marks'},{k:'ct',l:'Current total marks'},{k:'r',l:'Remaining exam marks'},{k:'d',l:'Desired final percentage'}].map(x=>({...x,type:'number'})),
+ run:v=>{let e=pairErr(v.co,v.ct,'current marks');if(e)return{err:e};if(isNaN(v.r)||v.r<=0)return{err:'Remaining exam marks must be greater than zero.'};if(isNaN(v.d)||v.d<0||v.d>100)return{err:'Desired percentage must be between 0 and 100.'};
+  const fin=v.d/100*(v.ct+v.r),need=fin-v.co;
+  if(need<=0)return{head:'Reached',sub:'Your target is already secured',rows:[['Final marks needed',f2(fin)],['Current marks',v.co]],f:'Desired % × (Current total + Remaining) − Current marks',txt:'Target already reached'};
+  if(need>v.r)return{err:`Not achievable: you would need ${f2(need)} of ${v.r} remaining marks. Even full marks gives ${f2(pct(v.co+v.r,v.ct+v.r))}%.`};
+  return{head:f2(need),sub:`marks needed out of ${v.r}`,bar:pct(need,v.r),rows:[['Needed in remaining exam',f2(pct(need,v.r))+'%'],['Final marks required',f2(fin)+' / '+(v.ct+v.r)]],f:'Desired % × (Current total + Remaining) − Current marks',txt:`Need ${f2(need)}/${v.r} to reach ${v.d}%`}}},
+{id:'improvement',g:'I',t:'Improvement Calculator',d:'Compare previous and improved marks by subject.',f:[],
+ rows:{cols:[['Subject','text'],['Prev. marks','number'],['Prev. total','number'],['New marks','number'],['New total','number']],init:[['','','','',''],['','','','','']]},
+ run:(v,r)=>{const rs=r.filter(x=>x.some((y,i)=>y!==''&&!Number.isNaN(y)));if(!rs.length)return{err:'Enter at least one subject.'};
+  for(const x of rs){const n=x[0]||'a subject';const e=pairErr(x[1],x[2],n+' (previous)')||pairErr(x[3],x[4],n+' (new)');if(e)return{err:e}}
+  const po=rs.reduce((a,x)=>a+x[1],0),pt=rs.reduce((a,x)=>a+x[2],0),no=rs.reduce((a,x)=>a+x[3],0),nt=rs.reduce((a,x)=>a+x[4],0),p0=pct(po,pt),p1=pct(no,nt);
+  return{head:(p1-p0>=0?'+':'')+f2(p1-p0)+' pts',sub:'Percentage change',bar:p1,rows:[['Previous',f2(p0)+'%'],['New',f2(p1)+'%'],['Marks difference',(no-po)+''],['New combined',`${no} / ${nt}`]],f:'New % − Previous %',txt:`${f2(p0)}% → ${f2(p1)}%`}}}
+];
+// ---- UI ----
+const app=$('#app');let cur=null,rowsState={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function cards(list){return list.length?`<div class="grid">${list.map(c=>`<a class="card" href="#${c.id}"><div class="glyph" aria-hidden="true">${c.g}</div><h3>${c.t}</h3><p>${c.d}</p></a>`).join('')}</div>`:`<div class="empty">${t('none')}</div>`}
+function home(all){app.innerHTML=(all?`<h1>${t('all')}</h1>`:`<section class="hero"><h1>${t('h')}</h1><p>${t('sub')}</p><div class="search"><input id="q" type="search" placeholder="${t('ph')}" aria-label="${t('ph')}"></div></section>`)+`<h2 style="${all?'display:none':''}">${t('calcs')}</h2><div id="list">${cards(C)}</div>`;
+ const q=$('#q');if(q)q.oninput=()=>{const s=q.value.toLowerCase();$('#list').innerHTML=cards(C.filter(c=>(c.t+c.d).toLowerCase().includes(s)))}}
+function rowHTML(c,r,i){return`<div class="row" data-row>${c.rows.cols.map(([l,ty],j)=>`<div><label>${i===0?l:'<span class="sr" style="position:absolute;left:-9999px">'+l+'</span>&nbsp;'}</label><input data-c="${j}" type="${ty==='number'?'number':'text'}" ${ty==='number'?'step="any" inputmode="decimal"':''} aria-label="${l}" value="${esc(r[j])}"></div>`).join('')}<button class="btn ghost sm" data-del="${i}" aria-label="Remove row">✕</button></div>`}
+function readRows(c){return [...document.querySelectorAll('[data-row]')].map(el=>[...el.querySelectorAll('input')].map((inp,j)=>c.rows.cols[j][1]==='number'?num(inp.value):inp.value))}
+function snapshot(c){rowsState[c.id]=[...document.querySelectorAll('[data-row]')].map(el=>[...el.querySelectorAll('input')].map(i=>i.value))}
+function calc(c){cur=c;const rs=c.rows?(rowsState[c.id]||(rowsState[c.id]=c.rows.init.map(x=>[...x]))):null;
+ app.innerHTML=`<a class="crumb" href="#all">← ${t('all')}</a><h1 style="margin-top:8px">${c.t}</h1><p class="hint">${c.d}</p><div class="layout"><form class="panel" id="frm" novalidate>
+ ${c.f.map(f=>`<div class="fld"><label for="f-${f.k}">${f.l}</label>${f.type==='select'?`<select id="f-${f.k}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="f-${f.k}" type="number" step="any" min="0" inputmode="decimal">`}</div>`).join('')}
+ ${rs?`<div id="rows">${rs.map((r,i)=>rowHTML(c,r,i)).join('')}</div><button type="button" class="btn ghost sm" id="add">+ ${t('add')}</button>`:''}
+ ${c.note?`<p class="note">${c.note}</p>`:''}
+ <div class="acts"><button class="btn" type="submit">${t('calc')}</button><button class="btn ghost" type="button" id="rst">${t('reset')}</button></div></form>
+ <div id="out" aria-live="polite"><div class="empty">${t('empty')}</div></div></div>`;
+ $('#frm').onsubmit=e=>{e.preventDefault();const v={};c.f.forEach(f=>{const el=$('#f-'+f.k);v[f.k]=f.type==='select'?el.value:num(el.value)});run(c,v)};
+ $('#rst').onclick=()=>{delete rowsState[c.id];calc(c)};
+ if(rs){$('#add').onclick=()=>{snapshot(c);rowsState[c.id].push(c.rows.cols.map(()=>''));calc(c)};
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{snapshot(c);if(rowsState[c.id].length>1)rowsState[c.id].splice(+b.dataset.del,1);calc(c)})}}
+function run(c,v){const out=$('#out');if(c.rows)snapshot(c);let r;try{r=c.run(v,c.rows?readRows(c):null)}catch(e){r={err:'Something went wrong with these values. Check each field and try again.'}}
+ if(r.err){out.innerHTML=`<div class="err" role="alert">${esc(r.err)}</div>`;return}
+ out.innerHTML=`<div class="res"><div>${esc(r.sub)}</div><div class="big">${esc(r.head)}</div>${r.bar!=null?`<div class="prog"><i style="width:${Math.min(100,Math.max(0,r.bar))}%"></i></div>`:''}<dl>${r.rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div><p class="note"><b>Formula:</b> ${esc(r.f)}<br>Self-calculated estimate, not an official result.</p><div class="acts"><button class="btn ghost" id="cp">${t('copy')}</button></div>`;
+ $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText('EduCalc Pakistan – '+r.txt);e.target.textContent='Copied'}catch(x){e.target.textContent='Copy not available here'}}}
+// ---- content pages ----
+// Edit the founder details here to update the Founder page.
+const FOUNDER={name:'Rahiba',role:'Founder and Developer of EduCalc Pakistan',bio:`I am an aspiring technology enthusiast passionate about software development, education and digital innovation. I created EduCalc Pakistan with the vision of making academic calculations easier and more accessible for students across Pakistan. My goal is to develop useful educational technology tools that help students understand their academic performance and make informed educational decisions.`};
+const UNIS=['NUST','FAST-NUCES','COMSATS','NED University','UET Lahore','IBA Karachi','Aga Khan University','University of Karachi','Mehran University','University of Sindh'];
+const CATS={contact:['General inquiry','Technical support','Calculation error','Feature request','University information','Collaboration'],feedback:['Suggest a new calculator','Request a university','Request a board','Report an incorrect formula','Report a technical bug','Website improvement suggestion']};
+const ARTS=[
+{t:'How to calculate your FSc percentage',c:'Matric and FSc',x:`Add your Part 1 and Part 2 obtained marks, add the two total marks, then divide the first sum by the second and multiply by 100. Use the totals printed on your own result card, because they differ by board and group.`},
+{t:'GPA and CGPA: what is the difference?',c:'GPA and CGPA',x:`GPA covers one semester and weights each course grade by its credit hours. CGPA applies the same weighting across all semesters, using each semester’s credit hours. Your institution defines the grade-point scale, so always use its own table.`},
+{t:'Understanding negative marking in entry tests',c:'Entry tests',x:`Some tests deduct marks for wrong answers and others do not. Check your test’s official guide, then enter its marks per question and penalty into the Entry Test Calculator to see your score.`},
+{t:'Planning the marks you still need',c:'Academic planning',x:`Multiply your desired percentage by the combined total marks, subtract what you already have, and the result is what you need in the remaining exam. If it is above the remaining marks, the target is out of reach.`}];
+const P=(h,b)=>`<h1>${h}</h1><div class="panel prose">${b}</div>`;
+const form=k=>`<h1>${k==='contact'?'Contact us':'Feedback and bug reports'}</h1><p class="hint">${k==='contact'?'Questions, calculation errors or collaboration ideas.':'Suggest calculators, universities or boards, or report a formula or bug.'}</p><form class="panel" id="cf" novalidate style="max-width:560px"><div class="fld"><label for="cn">Name</label><input id="cn" autocomplete="name"></div><div class="fld"><label for="ce">Email</label><input id="ce" type="email" autocomplete="email"></div><div class="fld"><label for="cc">${k==='contact'?'Inquiry category':'Feedback type'}</label><select id="cc">${CATS[k].map(o=>`<option>${o}</option>`).join('')}</select></div><div class="fld"><label for="cm">Message</label><textarea id="cm" rows="6"></textarea></div><div id="cs" aria-live="polite"></div><div class="acts"><button class="btn" type="submit">Send message</button></div></form>`;
+const tbl=(h,rows,empty)=>`<div class="wrap"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${h.length}">${empty}</td></tr>`}</tbody></table></div>`;
+const REG=(r,c,s)=>s.split('|').map(n=>({n,r,c,s:'Awaiting Verification'}));
+const SB='School and intermediate board';
+const BD=[...REG('Punjab',SB,'BISE Lahore|BISE Gujranwala|BISE Rawalpindi|BISE Faisalabad|BISE Multan|BISE Sargodha|BISE Bahawalpur|BISE Dera Ghazi Khan|BISE Sahiwal'),...REG('Sindh',SB,'Board of Secondary Education Karachi (BSEK)|Board of Intermediate Education Karachi (BIEK)|BISE Hyderabad|BISE Sukkur|BISE Larkana|BISE Mirpurkhas|BISE Shaheed Benazirabad'),...REG('Khyber Pakhtunkhwa',SB,'BISE Peshawar|BISE Mardan|BISE Abbottabad|BISE Swat|BISE Malakand|BISE Kohat|BISE Bannu|BISE Dera Ismail Khan'),...REG('Balochistan',SB,'BBISE Quetta'),...REG('Federal',SB,'FBISE'),...REG('Azad Jammu and Kashmir',SB,'AJK BISE Mirpur'),...REG('Gilgit-Baltistan',SB,'BEEGB|KIU Examination Board'),...REG('Independent','Independent examination board','AKU-EB|ZUEB'),...REG('Punjab','Technical board','PBTE'),...REG('Sindh','Technical board','SBTE'),...REG('Khyber Pakhtunkhwa','Technical board','KPBTE'),...REG('Balochistan','Technical board','BBTE')];
+const UN=[...REG('Islamabad and Rawalpindi','University','NUST|Quaid-i-Azam University|COMSATS University Islamabad|FAST-NUCES|Air University|Bahria University|International Islamic University Islamabad|Institute of Space Technology|PIEAS|NUML|Capital University of Science and Technology|Foundation University|UET Taxila|NUMS|Riphah International University|AIOU|Virtual University of Pakistan'),...REG('Punjab','University','University of the Punjab|LUMS|UET Lahore|GCU Lahore|Forman Christian College|University of Agriculture Faisalabad|National Textile University|Information Technology University|King Edward Medical University|University of Health Sciences Lahore|Fatima Jinnah Medical University|Lahore College for Women University|University of Central Punjab|University of Lahore|University of Management and Technology|Superior University|Bahauddin Zakariya University|Islamia University of Bahawalpur|University of Sargodha|GC University Faisalabad|University of Gujrat|University of Education|University of Faisalabad|Khwaja Fareed University of Engineering and IT'),...REG('Sindh','University','NED University|MUET|IBA Karachi|Aga Khan University|University of Karachi|University of Sindh|Sukkur IBA University|Dawood University of Engineering and Technology|Dow University of Health Sciences|Jinnah Sindh Medical University|Liaquat University of Medical and Health Sciences|Sindh Agriculture University|Shaheed Benazir Bhutto Women University|Aror University|GC University Hyderabad|Habib University|SZABIST|IoBM|Hamdard University|Iqra University|Sir Syed University of Engineering and Technology|Bahria University Karachi Campus|DHA Suffa University|Ziauddin University|Indus University'),...REG('Khyber Pakhtunkhwa','University','University of Peshawar|UET Peshawar|GIKI|Khyber Medical University|University of Malakand|Abdul Wali Khan University Mardan|University of Swat|University of Haripur|Hazara University|Gomal University|Kohat University of Science and Technology|Islamia College Peshawar|CECOS University|Abasyn University|Abbottabad University of Science and Technology'),...REG('Balochistan','University','University of Balochistan|BUITEMS|BUET Khuzdar|Lasbela University|University of Turbat|University of Gwadar|Bolan University of Medical and Health Sciences'),...REG('Azad Jammu and Kashmir','University','University of Azad Jammu and Kashmir|MUST Mirpur|University of Poonch|University of Kotli'),...REG('Gilgit-Baltistan','University','Karakoram International University|University of Baltistan')];
+const ST=['Verified','Partially Verified','Awaiting Verification','Estimated','Outdated','Unavailable'];
+const SD=['Checked against a current official source.','Some details confirmed, others still need confirmation.','Listed, but the current formula or rule has not been confirmed.','A clearly labelled estimate, not an official formula.','Was verified, but no longer applies to the current cycle.','No reliable official information could be located.'];
+const dirPage=id=>{const D=id==='boards'?BD:UN,u=a=>[...new Set(a)].map(x=>`<option>${x}</option>`).join('');return`<h1>${id==='boards'?'Education Boards':'Universities'}</h1><p class="hint">${D.length} entries from a starter list. Every entry is awaiting verification, so no grading policy or admission formula is published yet. Sector, city and HEC recognition are not recorded yet and will come from HEC records.</p><div class="panel"><div class="fld"><label for="dq">Search by name</label><input id="dq" type="search"></div><div class="two"><div class="fld"><label for="dr">Region</label><select id="dr"><option value="">All</option>${u(D.map(d=>d.r))}</select></div><div class="fld"><label for="ds">Status</label><select id="ds"><option value="">All</option>${ST.map(x=>`<option>${x}</option>`).join('')}</select></div></div>${id==='boards'?`<div class="fld"><label for="dc">Category</label><select id="dc"><option value="">All</option>${u(D.map(d=>d.c))}</select></div>`:''}<div id="dt" aria-live="polite"></div></div><p class="note"><a href="#feedback">Report incorrect information</a> or see <a href="#verification">how statuses work</a>.</p>`};
+const PG={
+about:()=>P('About EduCalc Pakistan',`<h2>Mission</h2><p>Help students calculate their results, understand their performance and estimate admission merit.</p><h2>Educational purpose</h2><p>EduCalc explains each calculation and shows its formula, so students learn how their numbers are produced.</p><h2>Who it is for</h2><p>Matric, Intermediate, A-Level and university applicants, and undergraduates working out GPA and CGPA.</p><h2>Accessible tools</h2><p>Essential calculators are free, need no account and work on small phones, in light or dark mode.</p><h2>Calculation accuracy</h2><p>Inputs are validated, missing values are never treated as zero, and results are rounded to two decimals. Board grading rules and university formulas are added only with an official source and a verification date.</p><h2>Future goals</h2><p>University and board pages, a grade converter, saved history, PDF reports and an Urdu version of every calculator.</p>`),
+founder:()=>P('About the Founder',`<h2>${FOUNDER.name}</h2><p class="hint">${FOUNDER.role}</p><p>${FOUNDER.bio}</p>`),
+contact:()=>form('contact'),feedback:()=>form('feedback'),
+privacy:()=>P('Privacy Policy',`<h2>What we collect</h2><p>EduCalc has no accounts and does not send the numbers you enter to any server. Calculations happen in your browser and are not stored.</p><h2>What stays on your device</h2><p>Your theme and language choice are saved in your browser’s local storage so the site remembers them. Clearing site data removes them.</p><h2>Cookies and analytics</h2><p>This site sets no cookies and runs no analytics.</p><h2>Third-party services</h2><p>Fonts load from Google Fonts, so Google may receive your IP address when the page loads.</p><h2>Contact and feedback forms</h2><p>These forms are not yet connected to a backend, so nothing you type in them is sent or stored.</p><h2>Accounts and deletion</h2><p>There are no accounts today. This policy will be updated, including how to request deletion, before accounts are introduced.</p>`),
+terms:()=>P('Terms and Conditions',`<h2>Acceptable use</h2><p>Use EduCalc for lawful, personal educational purposes. Do not attempt to disrupt the site or misrepresent its results as official.</p><h2>Calculation limitations</h2><p>Results depend on the numbers and rules you enter and are estimates only. You are responsible for checking them against official sources.</p><h2>Intellectual property</h2><p>The EduCalc name, design and code belong to its creator. Board and university names belong to their respective owners and are used only to identify them.</p><h2>Availability</h2><p>The service is provided as is, may change or be unavailable at times, and comes without warranty.</p>`),
+disclaimer:()=>P('Academic Disclaimer',`<p>${T.en.disc}</p>`),
+sources:()=>`<h1>Sources and References</h1><p class="hint">Every board policy and university formula will be listed here with its official link, academic year, status and verification date.</p><div class="panel">${tbl(['Item','Official source','Academic year','Status','Last verified'],[['HEC recognised institutions','https://www.hec.gov.pk/Site/HEIs/default.aspx'],['IBCC (equivalence and boards)','https://ibcc.edu.pk/'],['FBISE','https://fbise.edu.pk/'],['NAVTTC (technical education)','https://navttc.gov.pk/']].map(([a,u])=>`<tr><td>${a}</td><td><a href="${u}" target="_blank" rel="noopener">${u}</a></td><td>General portal</td><td><span class="tag">Not yet checked</span></td><td>Not yet checked</td></tr>`),'')}<p class="note">These are official portals to start from. No individual board grading policy or university formula has been recorded yet.</p></div>`,
+universities:()=>dirPage('universities'),boards:()=>dirPage('boards'),
+verification:()=>{const A=[...BD,...UN];return`<h1>Formula Verification Directory</h1><p class="hint">Every board grading rule and university formula has its own status. Nothing is marked Verified without a current official source.</p><div class="panel">${tbl(['Status','Meaning','Boards','Universities'],ST.map((s,i)=>`<tr><td><span class="tag">${s}</span></td><td>${SD[i]}</td><td>${BD.filter(d=>d.s===s).length}</td><td>${UN.filter(d=>d.s===s).length}</td></tr>`),'')}</div><p class="note">Browse the <a href="#boards">boards</a> or <a href="#universities">universities</a> and filter by status. ${A.length} entries are listed and none is verified yet.</p>`},
+admission:()=>`<h1>University Admission Calculator</h1><p class="hint">Loads the formula for a university, program and admission year once one has been verified.</p><div class="panel"><div class="fld"><label for="au">University</label><select id="au"><option value="">Select a university</option>${UN.map(d=>`<option>${d.n}</option>`).join('')}</select></div><div id="ao" aria-live="polite"><div class="empty">Select a university to see its formula status.</div></div></div>`,
+blog:()=>`<h1>Educational Blog</h1><input id="bq" type="search" placeholder="Search articles…" aria-label="Search articles"><div class="chips" id="bc"></div><div class="panel" id="bl"></div>`};
+function bindForm(){$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#ce').value.trim(),g=$('#cm').value.trim(),o=$('#cs'),er=[];
+ if(!n)er.push('Enter your name.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))er.push('Enter a valid email address.');if(g.length<10)er.push('Write a message of at least 10 characters.');
+ o.innerHTML=er.length?`<div class="err" role="alert">${er.join('<br>')}</div>`:`<div class="empty">Not sent. This form is not connected to an email service or database yet, so nothing was transmitted or saved. It will be switched on before launch.</div>`}}
+function bindBlog(){let q='',c='All';const cats=['All',...new Set(ARTS.map(a=>a.c))];
+ const draw=()=>{$('#bc').innerHTML=cats.map(k=>`<button class="btn ghost sm ${k===c?'on':''}" data-k="${k}">${k}</button>`).join('');
+  const L=ARTS.filter(a=>(c==='All'||a.c===c)&&(a.t+a.x).toLowerCase().includes(q));
+  $('#bl').innerHTML=L.length?L.map(a=>`<details><summary>${a.t}</summary><p class="hint">${a.c}</p><p>${a.x}</p></details>`).join(''):`<div class="empty">No articles match. Clear the search or pick another category.</div>`;
+  document.querySelectorAll('#bc [data-k]').forEach(b=>b.onclick=()=>{c=b.dataset.k;draw()})};
+ $('#bq').oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
+function page(h){app.innerHTML=PG[h]();if(h==='contact'||h==='feedback')bindForm();if(h==='blog')bindBlog();if(h==='boards'||h==='universities')bindDir(h);if(h==='admission')$('#au').onchange=e=>{$('#ao').innerHTML=e.target.value?`<div class="empty"><b>${e.target.value}</b><br>Formula status: <span class="tag">Awaiting Verification</span><br>No program, admission year or official formula is recorded, so an official aggregate cannot be calculated. You can still try your own weights in the <a href="#aggregate">Aggregate Calculator</a>, but treat that result as an estimate. Meeting eligibility never guarantees admission.</div>`:''}}
+function bindDir(id){const D=id==='boards'?BD:UN,g=k=>$('#'+k)?$('#'+k).value:'';const draw=()=>{const q=g('dq').toLowerCase(),L=D.filter(d=>d.n.toLowerCase().includes(q)&&(!g('dr')||d.r===g('dr'))&&(!g('ds')||d.s===g('ds'))&&(!g('dc')||d.c===g('dc')));$('#dt').innerHTML=L.length?tbl(id==='boards'?['Board','Region','Category','Status','Official source']:['University','Region','Status','Official source'],L.map(d=>`<tr><td>${d.n}</td><td>${d.r}</td>${id==='boards'?`<td>${d.c}</td>`:''}<td><span class="tag">${d.s}</span></td><td>Not recorded</td></tr>`),''):`<div class="empty">No entries match. Clear a filter or search a shorter name.</div>`};['dq','dr','ds','dc'].forEach(k=>{const e=$('#'+k);if(e)e.oninput=draw});draw()}
+function route(){const h=location.hash.slice(1)||'home',c=C.find(x=>x.id===h);window.scrollTo(0,0);
+ document.title=(c?c.t+' – ':'')+'EduCalc Pakistan';c?calc(c):PG[h]?page(h):home(h==='all')}
+function ui(){root.lang=lang;root.dir=lang==='ur'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(a=>a.textContent=t(a.dataset.t));$('#lang').textContent=lang==='ur'?'English':'اردو';$('#disc').textContent=t('disc')}
+$('#lang').onclick=()=>{lang=lang==='en'?'ur':'en';try{localStorage.setItem('ec-lang',lang)}catch(e){}ui();route()};
+$('#theme').onclick=()=>{const d=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=d?'light':'dark';try{localStorage.setItem('ec-theme',root.dataset.theme)}catch(e){}};
+try{const th=localStorage.getItem('ec-theme');if(th)root.dataset.theme=th}catch(e){}
+addEventListener('hashchange',route);ui();route();
+</script>
+</body>
+</html>
